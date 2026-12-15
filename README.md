@@ -235,6 +235,49 @@ Stored in MongoDB collection **`products`**:
 
 ---
 
+## CodeZero AI-Assisted Development & Verification
+
+CodeZero was used for the following non-implementation, advisory activities:
+
+1. **Architecture analysis** — Reviewed the React frontend, Node.js and Express backend, MongoDB Atlas integration, project structure, and frontend-to-backend API communication.
+2. **Backend code review** — Reviewed `productRoutes.js`, `productController.js`, the Mongoose product model, validation behavior, CRUD operations, search, category filtering, and error handling. Potential risks and improvements were identified for review.
+3. **Frontend code review** — Reviewed application state, the product form, product table, dashboard, category handling, reports, API communication, loading behavior, validation, and error presentation. Potential UI and functional issues were identified for review.
+4. **Testing checklist preparation** — Prepared separate manual and automated testing checklists for product CRUD, search, category filtering, stock adjustment, dashboard metrics, validation, and API error handling.
+
+These CodeZero activities were limited to analysis and recommendations. They do not indicate that suggested improvements or code changes were implemented.
+
+---
+
+## Testing and Verification Results
+
+### Frontend Production Build
+
+- The initial `npm run build` attempt failed because Vite dependencies were not installed.
+- Frontend dependencies were installed successfully with `npm ci`.
+- The final `npm run build` passed.
+- Vite transformed 45 modules.
+- The build completed in 4.87 seconds.
+
+### Live API Testing
+
+Live smoke testing was performed against `https://mini-inventory-manager.onrender.com`:
+
+- `GET /api/health` — `200`
+- `GET /api/products` — `200`
+- `GET /api/dashboard` — `200`
+- `POST /api/products` — `201`
+- `GET /api/products/:id` — `200`
+- `PUT /api/products/:id` — `200`
+- Search for the temporary product — `200`
+- `DELETE /api/products/:id` — `200`
+- `GET` the deleted product — `404`, confirming deletion
+
+The clearly identifiable temporary test product was deleted successfully after testing.
+
+The project currently has no automated test suite. No automated test suite was executed.
+
+---
+
 ## Known Scope & Limitations (v1.0)
 
 - Single-workspace application without user accounts, login, or role-based access control (intentionally out of scope for v1.0).
