@@ -300,3 +300,65 @@ Screenshots: Add application screenshots here.
 - Single-workspace application without user accounts, login, or role-based access control (intentionally out of scope for v1.0).
 - Smart category detection uses a deterministic local catalog and keyword rules rather than an external paid AI service; custom or niche product names default to `Other / Unclassified` unless manually assigned.
 - Inventory Reports valuation is calculated from current unit price × quantity in MongoDB (no historical audit trail or invoice tracking in v1.0).
+- ## Project Screenshots
+
+### 1. CodeZero Architecture Analysis
+
+![Architecture Analysis 1](./ARCHITECTURE1.png)
+
+![Architecture Analysis 2](./ARCHITECTURE2.png)
+
+### 2. CodeZero Backend Code Review
+
+![Backend Code Review 1](./BACKEND%20CODE%20REVIEW1.png)
+
+![Backend Code Review 2](./BACKEND%20CODE%20REVIEW2.png)
+
+### 3. CodeZero Frontend Code Review
+
+![Frontend Code Review 1](./FRONTEND%20CODE%20REVIEW1.png)
+
+![Frontend Code Review 2](./FRONTEND%20CODE%20REVIEW2.png)
+
+### 4. Frontend Production Build Verification
+
+![Build Success](./BuildSuccess.png)
+
+### 5. Live API Smoke Test Verification
+
+![API Test 1](./API-Test%201.png)
+
+![API Test 2](./API-Test2.png)
+
+![API Test 3](./API-Test3.png)
+
+### 6. CORS Code Verification
+
+![CORS Verification 1](./CORS_Verification1.png)
+
+![CORS Verification 2](./CORS_Verification2.png)
+
+### 7. Application Dashboard
+
+![Dashboard](./Dashboard.png)
+
+### 8. Product Management
+
+![Products](./products.png)
+
+### 9. Product Categories
+
+![Product Categories](./product%20catagery.png)
+
+### 10. Inventory Reports
+
+![Reports](./Reports.png)
+---
+
+## Production Demo
+
+https://mini-inventory-manager-five.vercel.app/
+
+## GitHub Repository
+
+https://github.com/karthika22-ui/Mini-Inventory-Manager
