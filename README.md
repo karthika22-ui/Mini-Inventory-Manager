@@ -237,14 +237,13 @@ Stored in MongoDB collection **`products`**:
 
 ## CodeZero AI-Assisted Development & Verification
 
-CodeZero was used for the following non-implementation, advisory activities:
+CodeZero was used for the following activities:
 
-1. **Architecture analysis** — Reviewed the React frontend, Node.js and Express backend, MongoDB Atlas integration, project structure, and frontend-to-backend API communication.
-2. **Backend code review** — Reviewed `productRoutes.js`, `productController.js`, the Mongoose product model, validation behavior, CRUD operations, search, category filtering, and error handling. Potential risks and improvements were identified for review.
-3. **Frontend code review** — Reviewed application state, the product form, product table, dashboard, category handling, reports, API communication, loading behavior, validation, and error presentation. Potential UI and functional issues were identified for review.
-4. **Testing checklist preparation** — Prepared separate manual and automated testing checklists for product CRUD, search, category filtering, stock adjustment, dashboard metrics, validation, and API error handling.
-
-These CodeZero activities were limited to analysis and recommendations. They do not indicate that suggested improvements or code changes were implemented.
+1. **Architecture analysis** — Analysis/review of the React frontend, Node.js and Express backend, MongoDB Atlas integration, project structure, and frontend-to-backend API communication.
+2. **Backend code review** — Analysis/review of `productRoutes.js`, `productController.js`, the Mongoose product model, validation behavior, CRUD operations, search, category filtering, and error handling. Potential risks and improvements were identified for review.
+3. **Frontend code review** — Analysis/review of application state, the product form, product table, dashboard, category handling, reports, API communication, loading behavior, validation, and error presentation. Potential UI and functional issues were identified for review.
+4. **Testing checklist preparation** — Preparation of separate manual and automated testing checklists for product CRUD, search, category filtering, stock adjustment, dashboard metrics, validation, and API error handling.
+5. **CORS origin allowlist implementation** — Updated [server/server.js](server/server.js) with a project-specific origin policy that allows localhost development, the production Vercel domain, approved Vercel preview deployments, and an optional `CLIENT_URL` value while rejecting unapproved origins.
 
 ---
 
@@ -253,7 +252,7 @@ These CodeZero activities were limited to analysis and recommendations. They do 
 ### Frontend Production Build
 
 - The initial `npm run build` attempt failed because Vite dependencies were not installed.
-- Frontend dependencies were installed successfully with `npm ci`.
+- Frontend dependencies were installed successfully with `npm install`.
 - The final `npm run build` passed.
 - Vite transformed 45 modules.
 - The build completed in 4.87 seconds.
@@ -275,6 +274,24 @@ Live smoke testing was performed against `https://mini-inventory-manager.onrende
 The clearly identifiable temporary test product was deleted successfully after testing.
 
 The project currently has no automated test suite. No automated test suite was executed.
+
+### Independent CORS Verification
+
+- `node --check server/server.js` passed.
+- CORS smoke tests passed for:
+  - `http://localhost:5173`
+  - `https://mini-inventory-manager-five.vercel.app`
+  - The main Vercel preview origin
+  - A project-specific Vercel deployment preview origin
+- An unapproved origin received an HTTP `200` response but no `Access-Control-Allow-Origin` header, so browsers block cross-origin access.
+
+---
+
+## Screenshots and Demo
+
+Screenshots: Add application screenshots here.
+
+**Production demo:** [https://mini-inventory-manager-five.vercel.app/](https://mini-inventory-manager-five.vercel.app/)
 
 ---
 
