@@ -47,34 +47,45 @@ function StatIcon({ type }) {
 }
 
 export default function DashboardCards({ metrics, isLoading }) {
+  const lowCount = metrics.lowStockCount ?? 0;
+  const outCount = metrics.outOfStockCount ?? 0;
+
   const cards = [
     {
       key: 'totalProducts',
       label: 'Total Products',
       value: metrics.totalProducts ?? 0,
-      hint: 'Unique SKUs in catalog',
-      tone: 'royal',
+      hint: 'Active catalog items',
+      tone: 'blue',
+      pill: 'Catalog',
+      pillTone: 'blue',
     },
     {
       key: 'totalStock',
       label: 'Total Stock',
       value: metrics.totalStock ?? 0,
       hint: 'Combined units on hand',
-      tone: 'cyan',
+      tone: 'teal',
+      pill: 'On Hand',
+      pillTone: 'teal',
     },
     {
       key: 'lowStockCount',
       label: 'Low Stock Products',
-      value: metrics.lowStockCount ?? 0,
+      value: lowCount,
       hint: '1 to 5 units remaining',
-      tone: 'amber',
+      tone: 'violet',
+      pill: lowCount > 0 ? 'Reorder Soon' : 'Healthy',
+      pillTone: lowCount > 0 ? 'amber' : 'green',
     },
     {
       key: 'outOfStockCount',
       label: 'Out of Stock Products',
-      value: metrics.outOfStockCount ?? 0,
+      value: outCount,
       hint: '0 units remaining',
-      tone: 'rose',
+      tone: 'indigo',
+      pill: outCount > 0 ? 'Action Required' : 'Clear',
+      pillTone: outCount > 0 ? 'red' : 'green',
     },
   ];
 
@@ -92,7 +103,10 @@ export default function DashboardCards({ metrics, isLoading }) {
           {isLoading ? (
             <div className="skeleton-line skeleton-line--lg" aria-hidden="true" />
           ) : (
-            <p className="metric-card__value">{Number(card.value).toLocaleString()}</p>
+            <div className="metric-card__value-row">
+              <p className="metric-card__value">{Number(card.value).toLocaleString()}</p>
+              <span className={`kpi-pill kpi-pill--${card.pillTone}`}>{card.pill}</span>
+            </div>
           )}
 
           <p className="metric-card__hint">{card.hint}</p>

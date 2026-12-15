@@ -13,24 +13,25 @@ export default function BrandLogo({ compact = false }) {
               gradientUnits="userSpaceOnUse"
             >
               <stop offset="0%" stopColor="#2563EB" />
-              <stop offset="100%" stopColor="#4338CA" />
+              <stop offset="55%" stopColor="#4338CA" />
+              <stop offset="100%" stopColor="#7C3AED" />
             </linearGradient>
             <linearGradient
-              id="mimCyanGrad"
+              id="mimHighlightGrad"
               x1="20"
               y1="14"
               x2="46"
               y2="34"
               gradientUnits="userSpaceOnUse"
             >
-              <stop offset="0%" stopColor="#06B6D4" />
-              <stop offset="100%" stopColor="#67E8F9" />
+              <stop offset="0%" stopColor="#93C5FD" />
+              <stop offset="100%" stopColor="#DDD6FE" />
             </linearGradient>
           </defs>
           <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#mimBrandGrad)" />
           <path
             d="M32 14L48 22.5V41.5L32 50L16 41.5V22.5L32 14Z"
-            fill="rgba(255,255,255,0.14)"
+            fill="rgba(255,255,255,0.16)"
             stroke="#FFFFFF"
             strokeWidth="2.6"
             strokeLinejoin="round"
@@ -49,18 +50,18 @@ export default function BrandLogo({ compact = false }) {
           />
           <path
             d="M24 18.2L40 26.8V34.5"
-            stroke="url(#mimCyanGrad)"
+            stroke="url(#mimHighlightGrad)"
             strokeWidth="2.8"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <circle cx="40" cy="35" r="2.6" fill="#67E8F9" />
+          <circle cx="40" cy="35" r="2.7" fill="#FFFFFF" />
         </svg>
       </div>
       <div className="brand-logo__text">
         <div className="brand-logo__title-row">
           <span className="brand-logo__title">Mini Inventory</span>
-          <span className="brand-logo__monogram">MI</span>
+          <span className="brand-logo__monogram">PRO</span>
         </div>
         <span className="brand-logo__subtitle">Manager • Smart Stock</span>
       </div>

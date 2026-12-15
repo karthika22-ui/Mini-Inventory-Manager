@@ -59,7 +59,7 @@ export default function DashboardPage({
 
   const donutGradient =
     totalProducts > 0
-      ? `conic-gradient(#10b981 0% ${inPct}%, #f59e0b ${inPct}% ${inPct + lowPct}%, #ef4444 ${inPct + lowPct}% 100%)`
+      ? `conic-gradient(#0d9488 0% ${inPct}%, #7c3aed ${inPct}% ${inPct + lowPct}%, #dc2626 ${inPct + lowPct}% 100%)`
       : 'conic-gradient(#dbeafe 0% 100%)';
 
   return (
@@ -166,7 +166,7 @@ export default function DashboardPage({
                         className="bar-chart__fill"
                         style={{
                           width: `${item.totalStock === 0 ? 3 : widthPct}%`,
-                          background: `linear-gradient(90deg, ${theme.accent}, #06b6d4)`,
+                          background: `linear-gradient(90deg, ${theme.accent}, #4338ca 75%, #7c3aed)`,
                         }}
                       />
                     </div>

@@ -184,14 +184,14 @@ export default function ProductTable({
                     <div className="row-actions">
                       <button
                         type="button"
-                        className="btn btn--ghost btn--sm"
+                        className="btn btn--outline-primary btn--sm"
                         onClick={() => onEdit(product)}
                       >
                         Edit
                       </button>
                       <button
                         type="button"
-                        className="btn btn--danger-ghost btn--sm"
+                        className="btn btn--outline-danger btn--sm"
                         onClick={() => onDelete(product)}
                       >
                         Delete
