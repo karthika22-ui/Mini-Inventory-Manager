@@ -19,9 +19,33 @@ if (!process.env.MONGODB_URI) {
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+const LOCAL_DEVELOPMENT_ORIGIN = 'http://localhost:5173';
+const PRODUCTION_ORIGIN = 'https://mini-inventory-manager-five.vercel.app';
+const MAIN_PREVIEW_ORIGIN =
+  'https://mini-inventory-manager-git-main-karthika007kar-2375s-projects.vercel.app';
+const PROJECT_PREVIEW_ORIGIN =
+  /^https:\/\/mini-inventory-manager-[a-z0-9-]+-karthika007kar-2375s-projects\.vercel\.app$/;
+
+const allowedOrigins = new Set([
+  LOCAL_DEVELOPMENT_ORIGIN,
+  PRODUCTION_ORIGIN,
+  MAIN_PREVIEW_ORIGIN,
+  ...(process.env.CLIENT_URL ? [process.env.CLIENT_URL] : []),
+]);
+
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || 'http://localhost:5173',
+    origin(origin, callback) {
+      if (
+        !origin ||
+        allowedOrigins.has(origin) ||
+        PROJECT_PREVIEW_ORIGIN.test(origin)
+      ) {
+        return callback(null, true);
+      }
+
+      return callback(null, false);
+    },
   })
 );
 app.use(express.json());
