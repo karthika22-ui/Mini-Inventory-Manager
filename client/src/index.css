@@ -1042,7 +1042,201 @@ select {
   border-radius: 10px;
 }
 
-/* Dashboard Category Cards */
+/* Dashboard Category-Wise Inventory Summary Section */
+.cat-summary-section {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.cat-summary-section__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.cat-summary-section__title {
+  font-size: 1.22rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.cat-summary-section__subtitle {
+  font-size: 0.89rem;
+  color: var(--text-secondary);
+  margin-top: 0.28rem;
+}
+
+.cat-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(256px, 1fr));
+  gap: 1.05rem;
+}
+
+.cat-summary-card {
+  --summary-accent: #1d4ed8;
+  --summary-tint: #eff6ff;
+  --summary-border: #bfdbfe;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.2rem;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--summary-accent);
+  background-color: var(--bg-surface);
+  box-shadow: 0 2px 8px rgba(23, 37, 84, 0.04);
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+  transition: transform 0.16s ease, box-shadow 0.18s ease,
+    border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.cat-summary-card--blue {
+  --summary-accent: #1d4ed8;
+  --summary-tint: #eff6ff;
+  --summary-border: #bfdbfe;
+}
+
+.cat-summary-card--indigo {
+  --summary-accent: #4338ca;
+  --summary-tint: #eef2ff;
+  --summary-border: #c7d2fe;
+}
+
+.cat-summary-card--violet {
+  --summary-accent: #6d28d9;
+  --summary-tint: #f5f3ff;
+  --summary-border: #ddd6fe;
+}
+
+.cat-summary-card--teal {
+  --summary-accent: #0f766e;
+  --summary-tint: #f0fdfa;
+  --summary-border: #99f6e4;
+}
+
+.cat-summary-card--amber {
+  --summary-accent: #b45309;
+  --summary-tint: #fffbeb;
+  --summary-border: #fde68a;
+}
+
+.cat-summary-card--populated {
+  border-color: var(--summary-border);
+  border-top-color: var(--summary-accent);
+}
+
+.cat-summary-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--summary-accent);
+  box-shadow: 0 12px 24px -10px rgba(37, 99, 235, 0.2);
+}
+
+.cat-summary-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.cat-summary-card__identity {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.cat-summary-card__name {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.cat-summary-card__flags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.3rem;
+  flex-shrink: 0;
+}
+
+.cat-summary-card__metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.cat-summary-card__metric-box {
+  padding: 0.7rem 0.8rem;
+  border-radius: 10px;
+  background-color: var(--summary-tint);
+  border: 1px solid var(--summary-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+
+.cat-summary-card__metric-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.cat-summary-card__metric-value {
+  font-size: 1.52rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.cat-summary-card__metric-value--accent {
+  color: var(--summary-accent);
+}
+
+.cat-summary-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.81rem;
+  font-weight: 600;
+  color: var(--summary-accent);
+}
+
+.cat-summary-card__arrow {
+  transition: transform 0.15s ease;
+}
+
+.cat-summary-card:hover .cat-summary-card__arrow {
+  transform: translateX(3px);
+}
+
+@media (max-width: 640px) {
+  .cat-summary-section {
+    padding: 1.15rem;
+  }
+
+  .cat-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Dashboard Category Cards (legacy/shared classes preserved) */
 .dashboard-category-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));

@@ -235,68 +235,78 @@ export default function DashboardPage({
       </section>
 
       {/* Category-Wise Summary Cards */}
-      <section className="panel info-panel" aria-label="Category-wise inventory summary">
-        <div className="info-panel__header">
+      <section className="panel cat-summary-section" aria-label="Category-wise inventory summary">
+        <div className="cat-summary-section__header">
           <div>
-            <h3 className="info-panel__title">Category-Wise Inventory Summary</h3>
-            <p className="info-panel__subtitle">
-              Click any category card to browse and filter its MongoDB records.
+            <h3 className="cat-summary-section__title">Category-Wise Inventory Summary</h3>
+            <p className="cat-summary-section__subtitle">
+              Overview of product counts and stock units across all categories. Select a card to filter products.
             </p>
           </div>
           <button
             type="button"
-            className="btn btn--ghost btn--sm"
+            className="btn btn--secondary btn--sm"
             onClick={() => onSelectCategory('')}
           >
             View All Products →
           </button>
         </div>
 
-        <div className="dashboard-category-grid">
-          {orderedCategories.map((item) => {
-            const theme = getCategoryTheme(item.name);
+        <div className="cat-summary-grid">
+          {orderedCategories.map((item, index) => {
+            const accents = ['blue', 'indigo', 'violet', 'teal', 'amber'];
+            const accentTone = accents[index % accents.length];
+            const hasStock = item.productCount > 0;
+
             return (
               <button
                 key={item.name}
                 type="button"
-                className={`dash-cat-card ${
-                  item.productCount > 0 ? 'dash-cat-card--active' : ''
+                className={`cat-summary-card cat-summary-card--${accentTone} ${
+                  hasStock ? 'cat-summary-card--populated' : ''
                 }`}
-                style={{ '--cat-accent': theme.accent }}
                 onClick={() => onSelectCategory(item.name)}
               >
-                <div className="dash-cat-card__top">
-                  <CategoryIconBadge category={item.name} size={18} />
-                  <span className="dash-cat-card__name">{item.name}</span>
+                <div className="cat-summary-card__head">
+                  <div className="cat-summary-card__identity">
+                    <CategoryIconBadge category={item.name} size={18} />
+                    <span className="cat-summary-card__name">{item.name}</span>
+                  </div>
+                  {(item.outOfStockCount > 0 || item.lowStockCount > 0) && (
+                    <div className="cat-summary-card__flags">
+                      {item.lowStockCount > 0 && (
+                        <span className="status-badge status-badge--low">
+                          {item.lowStockCount} Low
+                        </span>
+                      )}
+                      {item.outOfStockCount > 0 && (
+                        <span className="status-badge status-badge--out">
+                          {item.outOfStockCount} Out
+                        </span>
+                      )}
+                    </div>
+                  )}
                 </div>
-                <div className="dash-cat-card__stats">
-                  <div>
-                    <span className="dash-cat-card__stat-label">Products</span>
-                    <span className="dash-cat-card__stat-value">
+
+                <div className="cat-summary-card__metrics">
+                  <div className="cat-summary-card__metric-box">
+                    <span className="cat-summary-card__metric-label">Products</span>
+                    <span className="cat-summary-card__metric-value cat-summary-card__metric-value--accent">
                       {isLoading ? '—' : item.productCount}
                     </span>
                   </div>
-                  <div>
-                    <span className="dash-cat-card__stat-label">Stock Units</span>
-                    <span className="dash-cat-card__stat-value">
+                  <div className="cat-summary-card__metric-box">
+                    <span className="cat-summary-card__metric-label">Stock Units</span>
+                    <span className="cat-summary-card__metric-value">
                       {isLoading ? '—' : item.totalStock}
                     </span>
                   </div>
                 </div>
-                {(item.lowStockCount > 0 || item.outOfStockCount > 0) && (
-                  <div className="dash-cat-card__alerts">
-                    {item.lowStockCount > 0 && (
-                      <span className="status-badge status-badge--low">
-                        {item.lowStockCount} Low
-                      </span>
-                    )}
-                    {item.outOfStockCount > 0 && (
-                      <span className="status-badge status-badge--out">
-                        {item.outOfStockCount} Out
-                      </span>
-                    )}
-                  </div>
-                )}
+
+                <div className="cat-summary-card__footer">
+                  <span className="cat-summary-card__action">View items</span>
+                  <span className="cat-summary-card__arrow" aria-hidden="true">→</span>
+                </div>
               </button>
             );
           })}
